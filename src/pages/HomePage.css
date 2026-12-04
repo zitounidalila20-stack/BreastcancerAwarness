@@ -1,0 +1,331 @@
+.hero-section {
+  padding-block: clamp(2.5rem, 6vw, 4.75rem) clamp(3rem, 6vw, 5rem);
+  background: radial-gradient(
+    ellipse 80% 60% at 85% 15%,
+    var(--accent-soft),
+    transparent 65%
+  );
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.hero-copy__title {
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.hero-copy__subtitle {
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 56ch;
+}
+
+.hero-copy__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  padding-top: 0.25rem;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hero-stat__value {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent-primary);
+}
+
+.hero-stat__label {
+  margin: 0;
+  font-size: 0.8375rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.hero-media {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-media__frame {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(155deg, var(--accent-soft) 0%, var(--bg-secondary) 100%);
+  border: 1px solid var(--border-subtle);
+  padding: 1.5rem 1.5rem 0;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.hero-media__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3.7;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.hero-media__badge {
+  position: relative;
+  margin-inline: -1.5rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent-primary);
+}
+
+.hero-media__badge div {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-media__badge strong {
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.hero-media__badge span {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* Mission Pillars */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pillar-card {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pillar-card__icon,
+.support-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pillar-card__title,
+.support-card__title {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pillar-card__desc,
+.support-card__desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* Male Breast Cancer Spotlight */
+.spotlight-card {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: center;
+}
+
+.spotlight-card__media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.spotlight-card__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.spotlight-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.spotlight-card__title {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.spotlight-card__lead {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.spotlight-card__desc {
+  font-size: 0.975rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.spotlight-card__signs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-block: 0.25rem;
+}
+
+.spotlight-card__signs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.spotlight-card__signs svg {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.spotlight-card__cta {
+  padding-top: 0.5rem;
+}
+
+/* Support & Resources */
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.support-card {
+  padding: 1.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.support-card__desc {
+  flex: 1;
+}
+
+.support-card__footer {
+  padding-top: 0.75rem;
+}
+
+/* CTA Banner */
+.cta-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--accent-soft) 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.cta-banner__copy {
+  max-width: 58ch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cta-banner__title {
+  font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.cta-banner__text {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.cta-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .spotlight-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media__frame {
+    max-width: 520px;
+  }
+
+  .pillars-grid,
+  .support-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pillars-grid,
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .hero-copy__actions .btn,
+  .cta-banner__actions .btn {
+    width: 100%;
+  }
+}

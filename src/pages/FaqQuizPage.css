@@ -1,0 +1,419 @@
+.myths-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.myths-toolbar__heading {
+  font-size: 1.65rem;
+  color: var(--text-primary);
+}
+
+.myths-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 340px;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.myths-search:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.myths-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.myths-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.myth-fact-card {
+  padding: 1.375rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.myth-fact-card__myth,
+.myth-fact-card__fact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.myth-fact-card__myth p {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.myth-fact-card__fact {
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.myth-fact-card__fact p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pill-badge--myth {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.pill-badge--fact {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.empty-state {
+  padding: 2.5rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* Quiz */
+.quiz-shell,
+.quiz-result-shell {
+  max-width: 820px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.quiz-progress-card {
+  padding: 1.125rem 1.375rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.quiz-progress-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.quiz-progress-card__meta strong {
+  color: var(--accent-primary);
+}
+
+.quiz-progress-bar {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.quiz-progress-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-primary);
+  transition: width var(--transition-base);
+}
+
+.quiz-card {
+  padding: clamp(1.375rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.quiz-card__question-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.quiz-card__icon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.quiz-card__question {
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem 1.125rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option__letter {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-primary);
+  font-size: 0.875rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quiz-option__text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.quiz-option.is-correct {
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.quiz-option.is-correct .quiz-option__letter {
+  background-color: var(--success-border);
+  border-color: var(--success-border);
+  color: #ffffff;
+}
+
+.quiz-option.is-incorrect {
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.quiz-option.is-incorrect .quiz-option__letter {
+  background-color: var(--danger-border);
+  border-color: var(--danger-border);
+  color: #ffffff;
+}
+
+.quiz-feedback {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--accent-primary);
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.quiz-feedback--correct {
+  background-color: var(--success-bg);
+  border-left-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.quiz-feedback--incorrect {
+  background-color: var(--danger-bg);
+  border-left-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.quiz-feedback__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quiz-feedback__header h4 {
+  font-size: 1.05rem;
+}
+
+.quiz-feedback p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+/* Result Summary */
+.result-summary {
+  padding: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.result-summary__badge {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-summary__title {
+  font-size: 1.85rem;
+  color: var(--text-primary);
+}
+
+.result-summary__score {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.result-summary__num {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-primary);
+}
+
+.result-summary__total {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.result-summary__percent {
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.result-summary__message {
+  max-width: 52ch;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-top: 0.75rem;
+}
+
+.review-list__heading {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+.review-item {
+  padding: 1.125rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  border-left: 4px solid var(--border-strong);
+}
+
+.review-item.is-correct {
+  border-left-color: var(--success-border);
+}
+
+.review-item.is-incorrect {
+  border-left-color: var(--danger-border);
+}
+
+.review-item__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--text-primary);
+}
+
+.review-item.is-correct .review-item__top svg {
+  color: var(--success-border);
+  flex-shrink: 0;
+}
+
+.review-item.is-incorrect .review-item__top svg {
+  color: var(--danger-border);
+  flex-shrink: 0;
+}
+
+.review-item__wrong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--danger-text);
+}
+
+.review-item__right {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--success-text);
+}
+
+.review-item__exp {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 780px) {
+  .myths-grid,
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .myths-search {
+    max-width: 100%;
+  }
+}

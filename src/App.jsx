@@ -1,56 +1,51 @@
-import NavBar from './components/navbar.jsx';
-import MainDiv from './components/main.jsx';
-import Model from './components/model.jsx';
-import Definitionmodel from './components/definitionmodel.jsx';
-import Supportmodel from './components/support.jsx';
-import Footer from './components/footer.jsx';
-import './styling/mainbody.css';
-import { Routes, Route } from 'react-router-dom';
-import SelfExam from './pages/selfexam.jsx';
-import Facts from './pages/FactsStats.jsx';
-import FAQ from './pages/FAQMyths.jsx';
-import Doctors from './pages/doctors.jsx';
-import Aboutus from './pages/aboutus.jsx';
+import { lazy, Suspense } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { AppProvider } from './context/AppContext.jsx';
+import Layout from './components/Layout.jsx';
+import ScrollToTop from './components/ScrollToTop.jsx';
+import HomePage from './pages/HomePage.jsx';
 
-export default function Main() {
+const SelfExamPage = lazy(() => import('./pages/SelfExamPage.jsx'));
+const FactsStatsPage = lazy(() => import('./pages/FactsStatsPage.jsx'));
+const FaqQuizPage = lazy(() => import('./pages/FaqQuizPage.jsx'));
+const DoctorsPage = lazy(() => import('./pages/DoctorsPage.jsx'));
+const AboutUsPage = lazy(() => import('./pages/AboutUsPage.jsx'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
+
+function PageFallback() {
   return (
-    <div>
-      <NavBar />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <>
-              <MainDiv />
-              <Definitionmodel title={"Why October Rose?"} description={"Octobre Rose is more than just a campaign — it’s a movement of unity, awareness, and hope. Each October, the world turns pink to remind us of the power of early detection, research, and support for everyone affected by breast cancer."}/>
-              <Model />
-              <h2 id='titleSupport'>Support & Resources</h2>
-              <section className='layoutofcards'>
-                <Supportmodel
-                  title={"You are not alone"}
-                  description={"Countless brave women have faced this challenge with courage, hope, and determination. Their stories remind us that early detection, support, and awareness can make a real difference."}
-                />
-                <Supportmodel
-                  title={"We’re here for you"}
-                  description={"Your health matters and early detection saves lives. We’re proud to bring you free breast cancer screening tests available across Algeria. Take the first step toward awareness and protection."}
-                />
-                <Supportmodel
-                  title={"Find answers"}
-                  description={"No one should face uncertainty alone. That’s why we’ve created a space where you can find honest and simple answers to your questions about breast cancer."}
-                />
-              </section>
-              <Footer />
-            </>
-          }
-        />
-
-  
-        <Route path="/selfexam" element={<SelfExam />} />
-        <Route path="/facts" element={<Facts />} />
-        <Route path="/faq" element={<FAQ />} />
-        <Route path="/doctors" element={<Doctors />} />
-        <Route path="/aboutus" element={<Aboutus/>}/>
-      </Routes>
+    <div
+      className="container"
+      style={{
+        paddingBlock: '5rem',
+        textAlign: 'center',
+        color: 'var(--text-muted)',
+      }}
+      role="status"
+      aria-live="polite"
+    >
+      Loading...
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <ScrollToTop />
+      <Layout>
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/selfexam" element={<SelfExamPage />} />
+            <Route path="/facts" element={<FactsStatsPage />} />
+            <Route path="/faq" element={<FaqQuizPage />} />
+            <Route path="/doctors" element={<DoctorsPage />} />
+            <Route path="/aboutus" element={<AboutUsPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </Layout>
+    </AppProvider>
   );
 }
